@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Somma Documentation and Legal Reference</title>
+  <meta name="description" content="Official documentation, Privacy Policy, Terms of Service, Refund Policy and Disclaimer, Cookie Policy, and End User License Agreement (EULA) for Somma Study Partner." />
+  <meta name="theme-color" content="#1e1e1c" />
+  <link rel="icon" type="image/webp" href="assets/Somma-logo-white-128.webp" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('somma_docs_theme');
+        var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <style>
+    /* ========================================================================
+       Somma Typography: Preospe (Logo Wordmark Only), Poppins (Body & Headers)
+       ======================================================================== */
+    @font-face {
+      font-family: 'Preospe';
+      src: url('fonts/Preospe.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Poppins';
+      src: url('fonts/Poppins-Light.ttf') format('truetype');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Poppins';
+      src: url('fonts/Poppins-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Poppins';
+      src: url('fonts/Poppins-Medium.ttf') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Poppins';
+      src: url('fonts/Poppins-SemiBold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Poppins';
+      src: url('fonts/Poppins-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ========================================================================
+       Somma Color System: Warm Obsidian (#1e1e1c) & Warm Parchment (#d8cbbc)
+       ======================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg-base: #1e1e1c;
+      --bg-surface-1: #252522;
+      --bg-surface-2: #2d2c28;
+      --bg-surface-3: #383631;
+      --border: #3d3a34;
+      --border-strong: #544f47;
+      --border-mute: rgba(216, 203, 188, 0.14);
+
+      --text-1: #d8cbbc;
+      --text-2: #b2a797;
+      --text-3: #9c9283;
+
+      --primary: #d8cbbc;
+      --primary-fg: #1e1e1c;
+      --primary-hover: #e2d7ca;
+      --subtle-tint: rgba(216, 203, 188, 0.08);
+      --header-bg: rgba(30, 30, 28, 0.92);
+      --overlay-bg: rgba(18, 18, 16, 0.78);
+
+      --font-sans: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-wordmark: 'Preospe', sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --header-height: 62px;
+      --sidebar-width: 276px;
+      --toc-width: 236px;
+      color-scheme: dark;
+    }
+
+    [data-theme="light"] {
+      --bg-base: #d8cbbc;
+      --bg-surface-1: #e2d7ca;
+      --bg-surface-2: #cdc0b0;
+      --bg-surface-3: #c1b2a0;
+      --border: #b4a490;
+      --border-strong: #8d7e6c;
+      --border-mute: rgba(30, 30, 28, 0.14);
+
+      --text-1: #1e1e1c;
+      --text-2: #3f3b35;
+      --text-3: #544f47;
+
+      --primary: #1e1e1c;
+      --primary-fg: #d8cbbc;
+      --primary-hover: #35332e;
+      --subtle-tint: rgba(30, 30, 28, 0.07);
+      --header-bg: rgba(216, 203, 188, 0.94);
+      --overlay-bg: rgba(30, 30, 28, 0.65);
+
+      color-scheme: light;
+    }
+
+    /* ========================================================================
+       Base Reset & Sharp 0px Geometry
+       ======================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0px !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 28px);
+      background: var(--bg-base);
+      color: var(--text-1);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-1);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: var(--font-sans);
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .skip-to-content {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 200;
+      background: var(--primary);
+      color: var(--primary-fg);
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--primary);
+    }
+    .skip-to-content:focus {
+      top: 12px;
+    }
+
+    /* ========================================================================
+       Top Header (SANFAANI 3-zone structure in Somma monochrome)
+       ======================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--header-height);
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 20px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-1);
+      color: var(--text-1);
+    }
+    .mobile-menu-btn:hover {
+      background: var(--bg-surface-2);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo-frame {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-for-dark { display: block; }
+    .logo-for-light { display: none; }
+    [data-theme="light"] .logo-for-dark { display: none; }
+    [data-theme="light"] .logo-for-light { display: block; }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-family: var(--font-wordmark);
+      font-size: 18px;
+      letter-spacing: 0.06em;
+      color: var(--text-1);
+      font-weight: 400;
+    }
+
+    .brand-subtitle {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+
+    .version-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-2);
+      border: 1px solid var(--border);
+      background: var(--bg-surface-1);
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .header-center {
+      flex: 1;
+      max-width: 420px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-trigger-btn {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-1);
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .search-trigger-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-1);
+    }
+
+    .search-trigger-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .kbd-shortcut {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-3);
+      border: 1px solid var(--border);
+      background: var(--bg-base);
+      padding: 1px 6px;
+      flex-shrink: 0;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-action-link {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-1);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-action-link:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-1);
+    }
+
+    .nav-action-link.primary-link {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-action-link.primary-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: var(--primary-fg);
+    }
+
+    .theme-toggle-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-1);
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .theme-toggle-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-1);
+    }
+    .icon-sun { display: block; }
+    .icon-moon { display: none; }
+    [data-theme="light"] .icon-sun { display: none; }
+    [data-theme="light"] .icon-moon { display: block; }
+
+    /* ========================================================================
+       3-Column Documentation Layout
+       ======================================================================== */
+    .layout-container {
+      max-width: 1460px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--toc-width);
+      align-items: start;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      position: sticky;
+      top: var(--header-height);
+      height: calc(100vh - var(--header-height));
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+      background: var(--bg-base);
+      padding: 20px 16px 32px;
+    }
+
+    .sidebar-filter-wrap {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .sidebar-filter-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-3);
+      pointer-events: none;
+    }
+
+    .sidebar-filter-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px 0 32px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-1);
+      color: var(--text-1);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+    }
+    .sidebar-filter-input::placeholder {
+      color: var(--text-3);
+    }
+
+    .nav-group {
+      margin-bottom: 22px;
+    }
+
+    .nav-group-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-3);
+      padding: 0 8px 8px;
+      border-bottom: 1px solid var(--border-mute);
+      margin-bottom: 8px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-item-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-2);
+      border-left: 2px solid transparent;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .nav-item-link-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .nav-item-link-left span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-item-link:hover {
+      background: var(--bg-surface-1);
+      color: var(--text-1);
+    }
+
+    .nav-item-link.active {
+      background: var(--bg-surface-2);
+      color: var(--text-1);
+      font-weight: 600;
+      border-left-color: var(--primary);
+    }
+
+    .nav-item-badge {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 1px 5px;
+      border: 1px solid var(--border);
+      background: var(--bg-base);
+      color: var(--text-3);
+      flex-shrink: 0;
+    }
+
+    /* Main Content Area */
+    .content-area {
+      padding: 40px 52px 72px;
+      min-width: 0;
+    }
+
+    .doc-section {
+      padding-bottom: 52px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-3);
+      margin-bottom: 10px;
+    }
+
+    .doc-h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      color: var(--text-1);
+      margin-bottom: 14px;
+    }
+
+    .doc-h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(20px, 2.2vw, 25px);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.28;
+      color: var(--text-1);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .doc-h3 {
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text-1);
+      margin-top: 26px;
+      margin-bottom: 8px;
+    }
+
+    .copy-anchor-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-3);
+      border: 1px solid var(--border);
+      background: var(--bg-surface-1);
+      padding: 3px 8px;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .copy-anchor-btn:hover {
+      background: var(--bg-surface-2);
+      color: var(--text-1);
+      border-color: var(--border-strong);
+    }
+
+    .lead-paragraph {
+      font-size: 15.5px;
+      color: var(--text-2);
+      line-height: 1.75;
+      margin-bottom: 24px;
+      max-width: 74ch;
+    }
+
+    .doc-p {
+      font-size: 14.5px;
+      color: var(--text-2);
+      line-height: 1.75;
+      margin-bottom: 14px;
+      max-width: 74ch;
+    }
+
+    .doc-p strong {
+      color: var(--text-1);
+      font-weight: 600;
+    }
+
+    .doc-list {
+      margin: 10px 0 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 74ch;
+    }
+
+    .doc-list li {
+      font-size: 14.5px;
+      color: var(--text-2);
+      line-height: 1.68;
+      padding-left: 4px;
+    }
+
+    .doc-list li strong {
+      color: var(--text-1);
+      font-weight: 600;
+    }
+
+    .inline-link {
+      color: var(--text-1);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .inline-link:hover {
+      opacity: 0.8;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 1px 5px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-1);
+    }
+
+    /* Policy Meta Strip */
+    .policy-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .meta-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-2);
+      border: 1px solid var(--border);
+      background: var(--bg-surface-1);
+      padding: 4px 10px;
+    }
+
+    /* Metric & Feature Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .metric-card,
+    .feature-card {
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .metric-number {
+      font-family: var(--font-sans);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-1);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--text-3);
+      line-height: 1.5;
+    }
+
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+    }
+
+    .card-title {
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.62;
+    }
+
+    /* Callouts */
+    .callout {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      background: var(--bg-surface-1);
+      padding: 16px 18px;
+      margin: 20px 0;
+    }
+
+    .callout-title {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-1);
+      margin-bottom: 6px;
+    }
+
+    .callout-text {
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.65;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-1);
+      margin: 18px 0 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    thead {
+      background: var(--bg-surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-1);
+      padding: 11px 14px;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 14px;
+      color: var(--text-2);
+      border-top: 1px solid var(--border-mute);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    td strong {
+      color: var(--text-1);
+      font-weight: 600;
+    }
+
+    .status-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-base);
+      color: var(--text-1);
+      white-space: nowrap;
+    }
+
+    /* Right TOC Sidebar */
+    .toc-sidebar {
+      position: sticky;
+      top: var(--header-height);
+      height: calc(100vh - var(--header-height));
+      overflow-y: auto;
+      border-left: 1px solid var(--border);
+      padding: 24px 18px 32px;
+    }
+
+    .toc-heading {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-3);
+      margin-bottom: 12px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 24px;
+    }
+
+    .toc-link {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-3);
+      padding: 5px 8px;
+      border-left: 2px solid transparent;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .toc-link:hover {
+      color: var(--text-1);
+      background: var(--bg-surface-1);
+    }
+    .toc-link.active {
+      color: var(--text-1);
+      font-weight: 600;
+      border-left-color: var(--primary);
+      background: var(--bg-surface-1);
+    }
+
+    .toc-info-box {
+      border: 1px solid var(--border);
+      background: var(--bg-surface-1);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toc-info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12px;
+    }
+
+    .toc-info-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+    }
+
+    .toc-info-val {
+      color: var(--text-1);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface-1);
+      padding: 28px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1460px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--text-3);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-1);
+    }
+
+    .footer-wordmark {
+      font-family: var(--font-wordmark);
+      font-size: 16px;
+      letter-spacing: 0.06em;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-1);
+      text-decoration: underline;
+    }
+
+    /* Search Modal */
+    .search-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: var(--overlay-bg);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 10vh 16px 24px;
+    }
+    .search-modal-backdrop.open {
+      display: flex;
+    }
+
+    .search-modal {
+      width: 100%;
+      max-width: 600px;
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      max-height: 72vh;
+      overflow: hidden;
+    }
+
+    .search-modal-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-base);
+    }
+
+    .search-modal-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-1);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-modal-input::placeholder {
+      color: var(--text-3);
+    }
+
+    .search-results {
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .search-result-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      text-align: left;
+      width: 100%;
+    }
+    .search-result-item:hover,
+    .search-result-item.selected {
+      background: var(--bg-surface-2);
+      border-color: var(--border);
+    }
+
+    .search-result-section {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+    }
+
+    .search-result-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+
+    .search-result-snippet {
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.45;
+    }
+
+    .search-empty {
+      padding: 28px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-3);
+    }
+
+    /* Mobile Sidebar Drawer Backdrop */
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: var(--overlay-bg);
+      display: none;
+    }
+    .sidebar-backdrop.open {
+      display: block;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .layout-container {
+        grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      }
+      .toc-sidebar {
+        display: none;
+      }
+      .content-area {
+        padding: 32px 32px 60px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .version-badge,
+      .nav-action-link.print-btn {
+        display: none;
+      }
+      .header-center {
+        max-width: 220px;
+      }
+      .search-trigger-inner span {
+        display: none;
+      }
+      .layout-container {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        bottom: 0;
+        width: 290px;
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .content-area {
+        padding: 24px 18px 48px;
+      }
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      .top-header,
+      .sidebar,
+      .toc-sidebar,
+      .copy-anchor-btn,
+      .search-modal-backdrop,
+      .sidebar-backdrop {
+        display: none !important;
+      }
+      .layout-container {
+        display: block;
+      }
+      .content-area {
+        padding: 0;
+      }
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .doc-section {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-doc-content" class="skip-to-content">Skip to documentation content</a>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="header-left">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <a href="#section-overview" class="brand-logo" aria-label="Somma Documentation Home">
+        <span class="brand-logo-frame">
+          <img src="assets/Somma-logo-white-128.webp" alt="Somma Logo" class="brand-logo-img logo-for-dark" width="30" height="30" />
+          <img src="assets/Somma-logo-128.webp" alt="Somma Logo" class="brand-logo-img logo-for-light" width="30" height="30" />
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-title">SOMMA</span>
+          <span class="brand-subtitle">Docs &amp; Legal</span>
+        </span>
+      </a>
+
+      <span class="version-badge">v1.0 | Dec 2026</span>
+    </div>
+
+    <div class="header-center">
+      <button type="button" class="search-trigger-btn" id="searchTriggerBtn" aria-label="Search policies and documentation">
+        <span class="search-trigger-inner">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search privacy, refunds, cookies, EULA...</span>
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <button type="button" class="nav-action-link print-btn" id="printDocBtn" aria-label="Print or save as PDF">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span>Print / PDF</span>
+      </button>
+
+      <a href="https://soma-study-partner.vercel.app" target="_blank" rel="noopener noreferrer" class="nav-action-link primary-link">
+        <span>Open Somma</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+      </a>
+
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch color theme" title="Switch Warm Obsidian and Warm Parchment theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- 3-Column Documentation Layout -->
+  <div class="layout-container">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="mainSidebar" aria-label="Documentation sections">
+      <div class="sidebar-filter-wrap">
+        <svg class="sidebar-filter-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="sidebarFilterInput" class="sidebar-filter-input" placeholder="Filter sections..." aria-label="Filter navigation links" />
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">
+          <span>Platform Reference</span>
+        </div>
+        <ul class="nav-list">
+          <li>
+            <a href="#section-overview" class="nav-item-link active">
+              <span class="nav-item-link-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18"></rect>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                  <line x1="9" y1="21" x2="9" y2="9"></line>
+                </svg>
+                <span>Architecture &amp; Scope</span>
+              </span>
+              <span class="nav-item-badge">00</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">
+          <span>Legal &amp; Compliance</span>
+        </div>
+        <ul class="nav-list">
+          <li>
+            <a href="#section-privacy" class="nav-item-link">
+              <span class="nav-item-link-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>Privacy Policy</span>
+              </span>
+              <span class="nav-item-badge">01</span>
+            </a>
+          </li>
+          <li>
+            <a href="#section-terms" class="nav-item-link">
+              <span class="nav-item-link-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span>Terms of Service</span>
+              </span>
+              <span class="nav-item-badge">02</span>
+            </a>
+          </li>
+          <li>
+            <a href="#section-refund" class="nav-item-link">
+              <span class="nav-item-link-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="5" width="20" height="14"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+                <span>Refund &amp; Disclaimer</span>
+              </span>
+              <span class="nav-item-badge">03</span>
+            </a>
+          </li>
+          <li>
+            <a href="#section-cookies" class="nav-item-link">
+              <span class="nav-item-link-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <circle cx="9" cy="10" r="1"></circle>
+                  <circle cx="15" cy="9" r="1"></circle>
+                  <circle cx="12" cy="15" r="1"></circle>
+                </svg>
+                <span>Cookie Policy</span>
+              </span>
+              <span class="nav-item-badge">04</span>
+            </a>
+          </li>
+          <li>
+            <a href="#section-eula" class="nav-item-link">
+              <span class="nav-item-link-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                <span>Software EULA</span>
+              </span>
+              <span class="nav-item-badge">05</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">
+          <span>Governance</span>
+        </div>
+        <ul class="nav-list">
+          <li>
+            <a href="#section-changelog" class="nav-item-link">
+              <span class="nav-item-link-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>Updates &amp; Changelog</span>
+              </span>
+              <span class="nav-item-badge">06</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Documentation Canvas -->
+    <main class="content-area" id="main-doc-content">
+      <!-- Section 00: Overview & Platform Architecture -->
+      <section id="section-overview" class="doc-section">
+        <div class="section-eyebrow">
+          <span>00 | Reference Specification</span>
+        </div>
+        <h1 class="doc-h1">Somma Study Partner Documentation and Legal Reference</h1>
+        <p class="lead-paragraph">
+          This site is the authoritative legal and technical reference linked to Somma Study Partner
+          (<a href="https://soma-study-partner.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-link">soma-study-partner.vercel.app</a>).
+          Every policy below maps directly to how Somma handles files, authentication, browser-side proctoring,
+          community exams, and optional wallet payments in production.
+        </p>
+
+        <div class="policy-meta-bar">
+          <span class="meta-chip">Effective: December 26, 2026</span>
+          <span class="meta-chip">Policy Version: 1.0</span>
+          <span class="meta-chip">Operator: Adeoye Emmanuel Opeyemi</span>
+          <span class="meta-chip">Jurisdiction: Federal Republic of Nigeria</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="metric-card">
+            <span class="metric-number">100% Local</span>
+            <span class="metric-label">Client-side proctoring</span>
+            <span class="metric-sub">Face, gaze, and audio checks run in your browser and auto-delete after the exam.</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-number">0 PII</span>
+            <span class="metric-label">Community Marketplace boundary</span>
+            <span class="metric-sub">Public exam papers never expose user IDs, email addresses, scores, or raw study notes.</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-number">Quarterly</span>
+            <span class="metric-label">Periodic legal review</span>
+            <span class="metric-sub">Policies are reviewed every quarter and tracked in the public changelog below.</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="feature-card">
+            <span class="card-kicker">Architecture Summary</span>
+            <h3 class="card-title">How Somma processes study files</h3>
+            <p class="card-body">
+              Text-based PDFs, DOCX files, and plain notes are extracted locally inside your browser and stored in
+              browser IndexedDB for fast reuse. A compact compressed text replica can sync across your devices. Only
+              scanned PDFs and handwritten images are sent to the backend OCR pipeline, where disk-backed uploads are
+              unlinked immediately after extraction.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="card-kicker">Security &amp; Identity</span>
+            <h3 class="card-title">Authentication and database isolation</h3>
+            <p class="card-body">
+              User authentication is managed through Clerk via a first-party Vercel proxy. Exam records, usage quotas,
+              proctoring records, and optional wallet ledgers live in Supabase Postgres protected by Row Level Security
+              (RLS). API traffic is guarded by Upstash Redis distributed rate limiting.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 01: Privacy Policy -->
+      <section id="section-privacy" class="doc-section">
+        <div class="section-eyebrow">
+          <span>01 | Legal Policy</span>
+        </div>
+        <h2 class="doc-h2">
+          <span>Privacy Policy</span>
+          <button type="button" class="copy-anchor-btn" data-copy-hash="#section-privacy">Copy link</button>
+        </h2>
+        <div class="policy-meta-bar">
+          <span class="meta-chip">Effective: December 26, 2026</span>
+          <span class="meta-chip">Compliance Alignment: NDPA 2023 &amp; GDPR Principles</span>
+        </div>
+
+        <p class="doc-p">
+          Somma Study Partner is operated by <strong>Adeoye Emmanuel Opeyemi</strong> ("Somma", "we", "us"). This
+          Privacy Policy explains what personal data we collect when you use
+          <a href="https://soma-study-partner.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-link">soma-study-partner.vercel.app</a>,
+          why we process it, how long we keep it, and how you can delete your records at any time.
+        </p>
+
+        <h3 class="doc-h3">1.1 Information we collect</h3>
+        <ul class="doc-list">
+          <li><strong>Account identity (via Clerk):</strong> Your name, username (if set), verified email address, authentication provider identifier (such as Google sign-in), and optional avatar preference.</li>
+          <li><strong>Study materials and generated exams:</strong> Files you upload (PDF, DOCX, TXT, MD, or note images), extracted study text, generated exam questions, your submitted answers, scores, and mastery analytics.</li>
+          <li><strong>Anti-abuse technical signals:</strong> A normalized version of your email address (collapsing Gmail dot variants and plus-aliases) to enforce fair free starter exam limits, plus a server-hashed (HMAC-SHA256) browser device token so raw device identifiers are never stored in plaintext.</li>
+          <li><strong>Optional proctoring data (strictly opt-in):</strong> When you explicitly enable proctoring before an exam, your browser captures a short face descriptor (a 128-number mathematical vector) seconds before the timer starts, monitors gaze and environmental noise locally, and logs proctoring events (such as tab switches or camera disconnects) for your credibility report.</li>
+          <li><strong>Optional wallet and billing records:</strong> When Wallet features are enabled, we store your wallet balance, transaction references, payment status, and tier pack ledger. Somma never sees or stores raw debit card numbers, CVVs, or bank passwords; those stay strictly with Paystack or Stripe.</li>
+        </ul>
+
+        <div class="callout">
+          <div class="callout-title">Proctoring privacy rule: zero raw webcam photo retention</div>
+          <p class="callout-text">
+            Face verification, gaze tracking, and microphone noise analysis run directly inside your browser. Somma does
+            not stream live webcam video to our servers. Temporary exam face registration is deleted automatically once
+            your proctored exam ends. If you ever save a reusable face profile in settings, only the numeric 128-value
+            embedding is stored and you can erase it with one click at any time.
+          </p>
+        </div>
+
+        <h3 class="doc-h3">1.2 Community Exam Marketplace privacy boundary</h3>
+        <p class="doc-p">
+          Free-tier exams are published to the Community Exam Marketplace so coursemates can practice without spending
+          new AI tokens. Before any exam appears in the Marketplace, Somma strips your <strong>user ID</strong>,
+          <strong>email address</strong>, <strong>raw uploaded files</strong>, <strong>exam scores</strong>, and
+          <strong>pre-exam answer keys</strong>. Only the course code, course title, topic tags, question format,
+          question count, attempt count, and a privacy-safe creator display name (such as first name and last initial,
+          or username) are shown.
+        </p>
+
+        <h3 class="doc-h3">1.3 Infrastructure sub-processors</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sub-Processor</th>
+                <th>Purpose</th>
+                <th>Data Handled</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Clerk</strong></td>
+                <td>User authentication and session verification</td>
+                <td>Account email, name, OAuth tokens, session JWTs</td>
+              </tr>
+              <tr>
+                <td><strong>Supabase (Postgres)</strong></td>
+                <td>Primary database with Row Level Security</td>
+                <td>Exam metadata, questions, results, quotas, compressed text replicas</td>
+              </tr>
+              <tr>
+                <td><strong>Vercel</strong></td>
+                <td>Frontend hosting, Edge proxy, privacy-focused page analytics</td>
+                <td>Static assets, proxied auth traffic, aggregated page views</td>
+              </tr>
+              <tr>
+                <td><strong>Render</strong></td>
+                <td>Backend API compute</td>
+                <td>Authenticated API requests, temporary disk OCR files (immediately deleted)</td>
+              </tr>
+              <tr>
+                <td><strong>Upstash Redis</strong></td>
+                <td>Distributed rate limiting and short-lived caching</td>
+                <td>Hashed rate-limit counters and temporary cache entries</td>
+              </tr>
+              <tr>
+                <td><strong>OpenRouter / Google Gemini</strong></td>
+                <td>AI question generation, grading, and OCR on scanned images</td>
+                <td>Study text excerpts and question prompts (never account passwords)</td>
+              </tr>
+              <tr>
+                <td><strong>Paystack &amp; Stripe</strong></td>
+                <td>Optional Wallet deposits (when enabled)</td>
+                <td>Payment checkout references, amount, currency, webhook status</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="doc-h3">1.4 Retention and your privacy rights</h3>
+        <p class="doc-p">
+          We retain your account data only while your account remains active. Temporary OCR uploads on the server are
+          deleted immediately after text extraction completes. Under the Nigeria Data Protection Act (NDPA 2023) and
+          international privacy standards (including GDPR and CCPA), you have the right to access your data, correct
+          inaccurate profile information, export your study records, withdraw proctoring consent, or request full
+          account deletion. We do not sell your personal information or study files to third parties.
+        </p>
+        <p class="doc-p">
+          Send privacy or deletion requests to <a href="mailto:adeptswe@gmail.com" class="inline-link">adeptswe@gmail.com</a>.
+          We respond to verified deletion requests within 14 business days.
+        </p>
+      </section>
+
+      <!-- Section 02: Terms of Service -->
+      <section id="section-terms" class="doc-section">
+        <div class="section-eyebrow">
+          <span>02 | Legal Policy</span>
+        </div>
+        <h2 class="doc-h2">
+          <span>Terms of Service</span>
+          <button type="button" class="copy-anchor-btn" data-copy-hash="#section-terms">Copy link</button>
+        </h2>
+        <div class="policy-meta-bar">
+          <span class="meta-chip">Effective: December 26, 2026</span>
+          <span class="meta-chip">Binding Agreement</span>
+        </div>
+
+        <p class="doc-p">
+          By creating an account, uploading study files, or taking an exam on Somma, you agree to these Terms of
+          Service. If you do not agree, do not use the service.
+        </p>
+
+        <h3 class="doc-h3">2.1 Eligibility and student accounts</h3>
+        <p class="doc-p">
+          You must provide accurate registration information through a permanent, legitimate email address. You are
+          responsible for activity under your account. If you are under 16 years old, use Somma only with permission
+          from a parent, guardian, or school administrator.
+        </p>
+
+        <h3 class="doc-h3">2.2 Free starter exams and Community Exam Marketplace</h3>
+        <ul class="doc-list">
+          <li><strong>Starter AI allowance:</strong> Each verified free account receives 3 lifetime free starter AI exam generations. Once those 3 generations are used, free-tier users cannot generate additional AI exams unless they upgrade to a paid tier pack (when Wallet tiers are active).</li>
+          <li><strong>Unlimited free Marketplace practice:</strong> Even with 0 starter AI exams remaining, you may browse and take unlimited community exams in the Exam Marketplace at zero AI cost.</li>
+          <li><strong>Public sharing of free-tier exams:</strong> When you generate an exam on the free tier, you grant Somma a worldwide, royalty-free license to publish the generated question set (stripped of your email, user ID, scores, and original uploaded documents) in the Community Exam Marketplace for fellow students to practice.</li>
+          <li><strong>Private Examination Sessions:</strong> Paid Metro and Astro tiers (when available) allow you to toggle exams private so they are excluded from the public Marketplace.</li>
+        </ul>
+
+        <h3 class="doc-h3">2.3 Acceptable use and anti-abuse enforcement</h3>
+        <p class="doc-p">
+          You agree to upload only study materials you have the legal or academic right to use for personal revision.
+          You may not:
+        </p>
+        <ul class="doc-list">
+          <li>Create multiple accounts, use Gmail dot or plus-alias tricks, use disposable or burner email domains, or spoof device tokens to bypass free starter exam quotas.</li>
+          <li>Upload malware, executable payloads, ZIP bombs, pirated commercial test banks for redistribution, or illegal content.</li>
+          <li>Use automated scripts, bots, or scrapers to extract questions, overload APIs, or probe security boundaries.</li>
+          <li>Use Somma to cheat during live institutional examinations where outside tools are prohibited.</li>
+        </ul>
+        <p class="doc-p">
+          Somma reserves the right to rate-limit, restrict, or terminate accounts that violate these rules without
+          prior notice.
+        </p>
+
+        <h3 class="doc-h3">2.4 Intellectual property</h3>
+        <p class="doc-p">
+          You keep full ownership of the lecture notes, slides, and documents you upload. Somma's codebase, user
+          interface, design tokens, branding, and trademarks belong exclusively to <strong>Adeoye Emmanuel Opeyemi</strong>.
+        </p>
+
+        <h3 class="doc-h3">2.5 Governing law and dispute resolution</h3>
+        <p class="doc-p">
+          These Terms are governed by the laws of the <strong>Federal Republic of Nigeria</strong>. Before filing any
+          formal claim, both parties agree to attempt good-faith resolution by emailing
+          <a href="mailto:adeptswe@gmail.com" class="inline-link">adeptswe@gmail.com</a> with details of the dispute
+          and allowing 30 days for a written response.
+        </p>
+      </section>
+
+      <!-- Section 03: Refund Policy & Educational Disclaimer -->
+      <section id="section-refund" class="doc-section">
+        <div class="section-eyebrow">
+          <span>03 | Billing &amp; Risk Disclosure</span>
+        </div>
+        <h2 class="doc-h2">
+          <span>Refund Policy and Educational Disclaimer</span>
+          <button type="button" class="copy-anchor-btn" data-copy-hash="#section-refund">Copy link</button>
+        </h2>
+        <div class="policy-meta-bar">
+          <span class="meta-chip">Effective: December 26, 2026</span>
+          <span class="meta-chip">Applies to Somma Wallet, Solla, Metro &amp; Astro Packs</span>
+        </div>
+
+        <p class="doc-p">
+          Somma's core Community Exam Marketplace is free. When optional paid features (Somma Wallet deposits via
+          Paystack or Stripe and prepaid battery packs) are active on your account, the following transparent refund
+          rules apply.
+        </p>
+
+        <h3 class="doc-h3">3.1 How Somma Wallet and prepaid battery packs work</h3>
+        <p class="doc-p">
+          Instead of surprise recurring monthly subscriptions, Somma uses prepaid exam battery packs funded from your
+          Somma Wallet: <strong>Solla (+3 exams, up to 150 MB uploads, 6 documents)</strong>,
+          <strong>Metro (+6 exams, up to 250 MB uploads, 10 documents, Private Exams)</strong>, and
+          <strong>Astro (+9 exams, up to 300 MB uploads, 15 documents, Private Exams)</strong>. When the last exam
+          credit in an active pack is used, your account returns automatically to the Free tier with zero recurring
+          charges.
+        </p>
+
+        <h3 class="doc-h3">3.2 Refund eligibility matrix</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Eligibility</th>
+                <th>Resolution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Duplicate charge or debited without wallet credit</strong></td>
+                <td><span class="status-tag">100% Eligible</span></td>
+                <td>Verified against Paystack/Stripe webhook logs and credited or refunded in full within 5 to 10 business days.</td>
+              </tr>
+              <tr>
+                <td><strong>Unused Somma Wallet deposit (unspent balance)</strong></td>
+                <td><span class="status-tag">Eligible (14 Days)</span></td>
+                <td>Refundable to the original payment method within 14 calendar days of deposit, minus non-recoverable payment gateway processing fees.</td>
+              </tr>
+              <tr>
+                <td><strong>AI exam generation fails due to server or model error</strong></td>
+                <td><span class="status-tag">Auto Rollback</span></td>
+                <td>The exam battery slot is rolled back automatically to your balance immediately when generation fails.</td>
+              </tr>
+              <tr>
+                <td><strong>Consumed AI exam credits from an active battery pack</strong></td>
+                <td><span class="status-tag">Non-Refundable</span></td>
+                <td>Once AI tokens have been consumed to generate a completed exam paper, that specific credit cannot be refunded.</td>
+              </tr>
+              <tr>
+                <td><strong>Account terminated for abuse or fraud</strong></td>
+                <td><span class="status-tag">Non-Refundable</span></td>
+                <td>Balances tied to fraudulent payments or deliberate quota-abuse exploits are forfeited pending review.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="doc-p">
+          To request a billing review or refund, email <a href="mailto:adeptswe@gmail.com" class="inline-link">adeptswe@gmail.com</a>
+          with your account email, transaction reference, and date of payment. Filing an abusive chargeback without
+          contacting support first may result in temporary wallet suspension while the payment processor investigates.
+        </p>
+
+        <h3 class="doc-h3">3.3 Educational and AI accuracy disclaimer</h3>
+        <div class="callout">
+          <div class="callout-title">Important educational disclaimer</div>
+          <p class="callout-text">
+            Somma is a study and self-testing aid. Although Somma grounds exam feedback with external reference checks
+            where available, large language models and OCR engines can still misread blurry handwriting, omit syllabus
+            edge cases, or produce imperfect explanations. You should always cross-check graded answers against your
+            official lecture notes, textbooks, and instructor guidance.
+          </p>
+        </div>
+        <p class="doc-p">
+          Somma does not guarantee specific examination grades, university admission outcomes, or professional licensing
+          results. Nothing generated inside Somma constitutes formal legal, medical, financial, or certified academic
+          instruction. Proctoring credibility badges verify self-reported browser session conditions only and do not
+          replace official institutional examination boards unless explicitly accepted by your institution.
+        </p>
+      </section>
+
+      <!-- Section 04: Cookie & Local Storage Policy -->
+      <section id="section-cookies" class="doc-section">
+        <div class="section-eyebrow">
+          <span>04 | Browser Storage Disclosure</span>
+        </div>
+        <h2 class="doc-h2">
+          <span>Cookie and Local Storage Policy</span>
+          <button type="button" class="copy-anchor-btn" data-copy-hash="#section-cookies">Copy link</button>
+        </h2>
+        <div class="policy-meta-bar">
+          <span class="meta-chip">Effective: December 26, 2026</span>
+          <span class="meta-chip">No Third-Party Ad Trackers</span>
+        </div>
+
+        <p class="doc-p">
+          Somma uses a minimal set of browser cookies, <code>localStorage</code> keys, and <code>IndexedDB</code>
+          records strictly to keep you signed in, recover in-progress exams after accidental refreshes or mobile app
+          switches, store uploaded notes locally, and prevent multi-account quota abuse. We do not run third-party
+          advertising cookies or cross-site behavioral ad trackers.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Storage Mechanism</th>
+                <th>Category</th>
+                <th>Purpose</th>
+                <th>Duration</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>__client</code>, <code>__session</code>, <code>__client_uat</code></td>
+                <td><span class="status-tag">Strictly Necessary</span></td>
+                <td>Clerk authentication session state and CSRF protection over Somma's first-party <code>/__clerk</code> proxy.</td>
+                <td>Session / rotating auth window</td>
+              </tr>
+              <tr>
+                <td><code>somma_active_exam::*</code> (localStorage)</td>
+                <td><span class="status-tag">Functional</span></td>
+                <td>Preserves your active exam answers, timer, and question index if you refresh or switch apps on mobile.</td>
+                <td>Cleared automatically on submit or exit</td>
+              </tr>
+              <tr>
+                <td><code>soma_study_materials_db</code> (IndexedDB)</td>
+                <td><span class="status-tag">Functional</span></td>
+                <td>Keeps your full uploaded PDFs and notes inside your own browser for fast local retrieval.</td>
+                <td>Until you delete files or clear site data</td>
+              </tr>
+              <tr>
+                <td><code>somma_device_token</code> (localStorage)</td>
+                <td><span class="status-tag">Security / Anti-Abuse</span></td>
+                <td>Sent as an HMAC-hashed token to enforce fair per-device free starter exam limits without requiring SMS.</td>
+                <td>Persistent until cleared</td>
+              </tr>
+              <tr>
+                <td>Theme &amp; onboarding keys (localStorage)</td>
+                <td><span class="status-tag">Preferences</span></td>
+                <td>Remembers your Warm Obsidian / Warm Parchment theme choice, study reminder time, and onboarding completion.</td>
+                <td>Persistent until cleared</td>
+              </tr>
+              <tr>
+                <td><code>@vercel/analytics</code></td>
+                <td><span class="status-tag">Aggregated Analytics</span></td>
+                <td>Privacy-focused page-view counts without cross-site advertising cookies or personal user profiling.</td>
+                <td>Aggregated only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="doc-h3">4.1 Managing or clearing storage</h3>
+        <p class="doc-p">
+          You can clear cookies, <code>localStorage</code>, and <code>IndexedDB</code> anytime from your browser site
+          settings. Blocking strictly necessary Clerk authentication cookies will prevent signing into Somma. Clearing
+          <code>IndexedDB</code> deletes locally cached study files on that browser, though exams saved to your account
+          remain linked to your profile.
+        </p>
+      </section>
+
+      <!-- Section 05: End User License Agreement (EULA) -->
+      <section id="section-eula" class="doc-section">
+        <div class="section-eyebrow">
+          <span>05 | Software License</span>
+        </div>
+        <h2 class="doc-h2">
+          <span>End User License Agreement (EULA)</span>
+          <button type="button" class="copy-anchor-btn" data-copy-hash="#section-eula">Copy link</button>
+        </h2>
+        <div class="policy-meta-bar">
+          <span class="meta-chip">Effective: December 26, 2026</span>
+          <span class="meta-chip">Personal Non-Transferable License</span>
+        </div>
+
+        <p class="doc-p">
+          This End User License Agreement ("EULA") governs your right to access and run the Somma Study Partner web
+          application, client-side proctoring modules, browser document extractors, and documentation ("Software")
+          provided by <strong>Adeoye Emmanuel Opeyemi</strong> ("Licensor").
+        </p>
+
+        <h3 class="doc-h3">5.1 Grant of license</h3>
+        <p class="doc-p">
+          Subject to your compliance with this EULA and the Terms of Service, Licensor grants you a limited,
+          non-exclusive, non-transferable, non-sublicensable, revocable license to access and use the Software solely
+          for personal educational study, exam preparation, and authorized institutional practice.
+        </p>
+
+        <h3 class="doc-h3">5.2 License restrictions</h3>
+        <p class="doc-p">You agree not to, and not to permit others to:</p>
+        <ul class="doc-list">
+          <li>Copy, modify, adapt, translate, or create derivative works based on the Software's source code, design system, or proprietary algorithms.</li>
+          <li>Reverse engineer, decompile, or attempt to extract backend prompts, security tokens, or proprietary service logic except where expressly permitted by mandatory law.</li>
+          <li>Rent, lease, resell, white-label, or commercially redistribute access to Somma without a signed written agreement from the Licensor.</li>
+          <li>Bypass rate limits, device-quota checks, proctoring integrity controls, or Row Level Security boundaries.</li>
+        </ul>
+
+        <h3 class="doc-h3">5.3 Updates and modifications</h3>
+        <p class="doc-p">
+          Because Somma is delivered as a hosted web application, Licensor may deploy bug fixes, security patches,
+          model updates, or feature changes automatically. Continued use of the Software after updates constitutes
+          acceptance of the updated Software under this EULA.
+        </p>
+
+        <h3 class="doc-h3">5.4 Warranty disclaimer and limitation of liability</h3>
+        <p class="doc-p">
+          The Software is provided <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> without warranties of
+          any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness
+          for a particular educational purpose, uninterrupted uptime, or complete accuracy of AI-generated material.
+        </p>
+        <p class="doc-p">
+          To the maximum extent permitted by Nigerian and applicable local law, Licensor shall not be liable for any
+          indirect, incidental, special, consequential, or punitive damages, including lost study data, exam outcomes,
+          or missed deadlines. Licensor's total aggregate liability arising out of or relating to the Software shall
+          not exceed the total fees actually paid by you to Somma during the twelve (12) months preceding the claim, or
+          NGN 5,000 if you have not made any paid deposits.
+        </p>
+
+        <h3 class="doc-h3">5.5 Termination and severability</h3>
+        <p class="doc-p">
+          This license remains effective until terminated by you (by closing your account and stopping use of the
+          Software) or by Licensor if you breach any material clause. If any clause of this EULA is held unenforceable
+          by a competent court, the remaining provisions continue in full force.
+        </p>
+      </section>
+
+      <!-- Section 06: Periodic Update Policy & Changelog -->
+      <section id="section-changelog" class="doc-section">
+        <div class="section-eyebrow">
+          <span>06 | Governance &amp; Revisions</span>
+        </div>
+        <h2 class="doc-h2">
+          <span>Periodic Update Policy and Changelog</span>
+          <button type="button" class="copy-anchor-btn" data-copy-hash="#section-changelog">Copy link</button>
+        </h2>
+
+        <p class="doc-p">
+          Laws, infrastructure providers, and Somma's features evolve over time. To keep this reference accurate rather
+          than stale, Somma follows a fixed legal review cycle:
+        </p>
+        <ul class="doc-list">
+          <li><strong>Scheduled quarterly review:</strong> Every policy on this page is reviewed at least once every 90 days (March, June, September, and December) against production infrastructure and sub-processors.</li>
+          <li><strong>Feature-triggered updates:</strong> Before launching any new payment gateway, biometric capability, or data-sharing feature, the matching policy clause is updated first.</li>
+          <li><strong>Notice of material changes:</strong> When a revision materially changes how personal data, refunds, or public exam licensing work, Somma updates the version number below and shows an in-app notification banner to active users.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Version</th>
+                <th>Effective Date</th>
+                <th>Summary of Changes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>v1.0</strong></td>
+                <td>December 26, 2026</td>
+                <td>Initial standalone publication of Somma Documentation and Legal Reference covering Privacy Policy, Terms of Service, Refund Policy &amp; Disclaimer, Cookie &amp; Local Storage Policy, and Software EULA, locked directly to Somma Study Partner.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <div class="callout-title">Legal, privacy, and billing contact</div>
+          <p class="callout-text">
+            Legal and privacy inquiries: <a href="mailto:adeptswe@gmail.com" class="inline-link">adeptswe@gmail.com</a><br />
+            Creator and general product support: <a href="mailto:adeoyeopeyemi951@gmail.com" class="inline-link">adeoyeopeyemi951@gmail.com</a><br />
+            Live application: <a href="https://soma-study-partner.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-link">soma-study-partner.vercel.app</a><br />
+            Documentation repository: <a href="https://github.com/Adeoye100/Somma_Doc" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/Adeoye100/Somma_Doc</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Table of Contents Sidebar -->
+    <aside class="toc-sidebar" aria-label="On this page">
+      <div class="toc-heading">On this page</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#section-overview" class="toc-link active">00. Architecture &amp; Scope</a></li>
+        <li><a href="#section-privacy" class="toc-link">01. Privacy Policy</a></li>
+        <li><a href="#section-terms" class="toc-link">02. Terms of Service</a></li>
+        <li><a href="#section-refund" class="toc-link">03. Refund &amp; Disclaimer</a></li>
+        <li><a href="#section-cookies" class="toc-link">04. Cookie Policy</a></li>
+        <li><a href="#section-eula" class="toc-link">05. Software EULA</a></li>
+        <li><a href="#section-changelog" class="toc-link">06. Updates &amp; Changelog</a></li>
+      </ul>
+
+      <div class="toc-info-box">
+        <div class="toc-info-row">
+          <span class="toc-info-label">Status</span>
+          <span class="toc-info-val">Active &amp; Locked to App</span>
+        </div>
+        <div class="toc-info-row">
+          <span class="toc-info-label">Last Updated</span>
+          <span class="toc-info-val">December 26, 2026</span>
+        </div>
+        <div class="toc-info-row">
+          <span class="toc-info-label">Next Scheduled Review</span>
+          <span class="toc-info-val">March 2027</span>
+        </div>
+        <div class="toc-info-row">
+          <span class="toc-info-label">Legal Contact</span>
+          <a href="mailto:adeptswe@gmail.com" class="toc-info-val inline-link">adeptswe@gmail.com</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="page-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-wordmark">SOMMA</span>
+        <span>Copyright 2026 Somma Study Partner. Operated by Adeoye Emmanuel Opeyemi.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#section-privacy">Privacy</a>
+        <a href="#section-terms">Terms</a>
+        <a href="#section-refund">Refunds</a>
+        <a href="#section-cookies">Cookies</a>
+        <a href="#section-eula">EULA</a>
+        <a href="https://soma-study-partner.vercel.app" target="_blank" rel="noopener noreferrer">Somma App</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Ctrl+K / Cmd+K Search Modal -->
+  <div class="search-modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-modal">
+      <div class="search-modal-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="searchModalInput" class="search-modal-input" placeholder="Search policies, proctoring, refunds, cookies, EULA..." autocomplete="off" />
+        <button type="button" class="kbd-shortcut" id="searchCloseBtn">ESC</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('themeToggleBtn');
+      var printBtn = document.getElementById('printDocBtn');
+      var mobileMenuBtn = document.getElementById('mobileMenuToggle');
+      var sidebar = document.getElementById('mainSidebar');
+      var backdrop = document.getElementById('sidebarBackdrop');
+      var filterInput = document.getElementById('sidebarFilterInput');
+      var searchTrigger = document.getElementById('searchTriggerBtn');
+      var searchModal = document.getElementById('searchModal');
+      var searchInput = document.getElementById('searchModalInput');
+      var searchResults = document.getElementById('searchResults');
+      var searchCloseBtn = document.getElementById('searchCloseBtn');
+
+      // 1. Theme switcher (Warm Obsidian <-> Warm Parchment)
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var current = htmlEl.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+          var next = current === 'dark' ? 'light' : 'dark';
+          htmlEl.setAttribute('data-theme', next);
+          try { localStorage.setItem('somma_docs_theme', next); } catch (e) {}
+        });
+      }
+
+      // 2. Print / Save PDF
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      // 3. Mobile sidebar drawer
+      function closeDrawer() {
+        if (!sidebar || !backdrop || !mobileMenuBtn) return;
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobileMenuBtn && sidebar && backdrop) {
+        mobileMenuBtn.addEventListener('click', function () {
+          var isOpen = sidebar.classList.toggle('open');
+          backdrop.classList.toggle('open', isOpen);
+          mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        backdrop.addEventListener('click', closeDrawer);
+      }
+
+      // 4. Sidebar section filter
+      if (filterInput && sidebar) {
+        filterInput.addEventListener('input', function () {
+          var q = filterInput.value.trim().toLowerCase();
+          var items = sidebar.querySelectorAll('.nav-list li');
+          items.forEach(function (li) {
+            var text = (li.textContent || '').toLowerCase();
+            li.style.display = (!q || text.indexOf(q) !== -1) ? '' : 'none';
+          });
+        });
+      }
+
+      // 5. Copy direct anchor link buttons
+      document.querySelectorAll('.copy-anchor-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var hash = btn.getAttribute('data-copy-hash') || '';
+          var fullUrl = window.location.origin + window.location.pathname + hash;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullUrl).catch(function () {});
+          }
+          var orig = btn.textContent;
+          btn.textContent = 'Copied';
+          window.setTimeout(function () { btn.textContent = orig; }, 1600);
+        });
+      });
+
+      // 6. Scroll-spy active state for left sidebar + right TOC
+      var sections = Array.prototype.slice.call(document.querySelectorAll('main .doc-section[id]'));
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-item-link'));
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+
+      function setActiveSection(id) {
+        var targetHash = '#' + id;
+        navLinks.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === targetHash);
+        });
+        tocLinks.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === targetHash);
+        });
+      }
+
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          var href = link.getAttribute('href') || '';
+          if (href.charAt(0) === '#') {
+            setActiveSection(href.slice(1));
+          }
+          closeDrawer();
+        });
+      });
+
+      if ('IntersectionObserver' in window && sections.length > 0) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActiveSection(entry.target.id);
+            }
+          });
+        }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // 7. Full-text Search Modal (Ctrl+K / Cmd+K)
+      var searchIndex = [];
+      sections.forEach(function (sec) {
+        var secHeading = sec.querySelector('.doc-h1, .doc-h2 span');
+        var secTitle = secHeading ? secHeading.textContent.trim() : sec.id;
+        var lead = sec.querySelector('.lead-paragraph, .doc-p');
+        searchIndex.push({
+          id: sec.id,
+          section: secTitle,
+          title: secTitle,
+          snippet: lead ? lead.textContent.trim().slice(0, 150) : '',
+          haystack: (sec.textContent || '').toLowerCase()
+        });
+
+        sec.querySelectorAll('.doc-h3').forEach(function (h3) {
+          var nextEl = h3.nextElementSibling;
+          var snippet = nextEl ? nextEl.textContent.trim().slice(0, 150) : '';
+          searchIndex.push({
+            id: sec.id,
+            section: secTitle,
+            title: h3.textContent.trim(),
+            snippet: snippet,
+            haystack: (secTitle + ' ' + h3.textContent + ' ' + snippet).toLowerCase()
+          });
+        });
+      });
+
+      var selectedIndex = 0;
+
+      function renderSearchResults(query) {
+        if (!searchResults) return;
+        var q = (query || '').trim().toLowerCase();
+        var matches = !q
+          ? searchIndex.slice(0, 7)
+          : searchIndex.filter(function (item) {
+              return item.haystack.indexOf(q) !== -1;
+            }).slice(0, 10);
+
+        selectedIndex = 0;
+        if (matches.length === 0) {
+          searchResults.innerHTML = '<div class="search-empty">No matching clauses found for "' +
+            q.replace(/[<>&"]/g, '') + '". Try privacy, proctoring, refund, cookies, or EULA.</div>';
+          return;
+        }
+
+        searchResults.innerHTML = '';
+        matches.forEach(function (item, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'search-result-item' + (idx === 0 ? ' selected' : '');
+          btn.setAttribute('data-target-id', item.id);
+          btn.innerHTML =
+            '<span class="search-result-section"></span>' +
+            '<span class="search-result-title"></span>' +
+            '<span class="search-result-snippet"></span>';
+          btn.querySelector('.search-result-section').textContent = item.section;
+          btn.querySelector('.search-result-title').textContent = item.title;
+          btn.querySelector('.search-result-snippet').textContent = item.snippet;
+          btn.addEventListener('click', function () {
+            navigateToSection(item.id);
+          });
+          searchResults.appendChild(btn);
+        });
+      }
+
+      function navigateToSection(id) {
+        closeSearch();
+        var target = document.getElementById(id);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          history.replaceState(null, '', '#' + id);
+          setActiveSection(id);
+        }
+      }
+
+      function openSearch() {
+        if (!searchModal || !searchInput) return;
+        searchModal.classList.add('open');
+        searchInput.value = '';
+        renderSearchResults('');
+        window.setTimeout(function () { searchInput.focus(); }, 20);
+      }
+
+      function closeSearch() {
+        if (!searchModal) return;
+        searchModal.classList.remove('open');
+      }
+
+      if (searchTrigger) searchTrigger.addEventListener('click', openSearch);
+      if (searchCloseBtn) searchCloseBtn.addEventListener('click', closeSearch);
+      if (searchModal) {
+        searchModal.addEventListener('click', function (e) {
+          if (e.target === searchModal) closeSearch();
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          renderSearchResults(searchInput.value);
+        });
+        searchInput.addEventListener('keydown', function (e) {
+          var items = searchResults ? searchResults.querySelectorAll('.search-result-item') : [];
+          if (e.key === 'ArrowDown' && items.length > 0) {
+            e.preventDefault();
+            selectedIndex = (selectedIndex + 1) % items.length;
+            items.forEach(function (el, i) { el.classList.toggle('selected', i === selectedIndex); });
+          } else if (e.key === 'ArrowUp' && items.length > 0) {
+            e.preventDefault();
+            selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+            items.forEach(function (el, i) { el.classList.toggle('selected', i === selectedIndex); });
+          } else if (e.key === 'Enter' && items[selectedIndex]) {
+            e.preventDefault();
+            var targetId = items[selectedIndex].getAttribute('data-target-id');
+            if (targetId) navigateToSection(targetId);
+          }
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (searchModal && searchModal.classList.contains('open')) {
+            closeSearch();
+          } else {
+            openSearch();
+          }
+        } else if (e.key === 'Escape') {
+          closeSearch();
+          closeDrawer();
+        }
+      });
+
+      // Highlight initial hash on load
+      if (window.location.hash && window.location.hash.length > 1) {
+        setActiveSection(window.location.hash.slice(1));
+      }
+    })();
+  </script>
+</body>
+</html>
