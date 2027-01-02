@@ -1189,7 +1189,7 @@
         </span>
       </a>
 
-      <span class="version-badge">v1.0 | Dec 2026</span>
+      <span class="version-badge">v1.1 | Jan 2027</span>
     </div>
 
     <div class="header-center">
@@ -1385,8 +1385,8 @@
         </p>
 
         <div class="policy-meta-bar">
-          <span class="meta-chip">Effective: December 26, 2026</span>
-          <span class="meta-chip">Policy Version: 1.0</span>
+          <span class="meta-chip">Effective: January 2, 2027</span>
+          <span class="meta-chip">Policy Version: 1.1</span>
           <span class="meta-chip">Operator: Adeoye Emmanuel Opeyemi</span>
           <span class="meta-chip">Jurisdiction: Federal Republic of Nigeria</span>
         </div>
@@ -1414,19 +1414,22 @@
             <span class="card-kicker">Architecture Summary</span>
             <h3 class="card-title">How Somma processes study files</h3>
             <p class="card-body">
-              Text-based PDFs, DOCX files, and plain notes are extracted locally inside your browser and stored in
-              browser IndexedDB for fast reuse. A compact compressed text replica can sync across your devices. Only
-              scanned PDFs and handwritten images are sent to the backend OCR pipeline, where disk-backed uploads are
-              unlinked immediately after extraction.
+              Text-based PDFs, DOCX files, and plain notes are extracted locally inside your browser (pdfjs-dist and
+              mammoth) and stored in browser IndexedDB for fast reuse. A compact compressed text replica can sync across
+              your devices. Only scanned PDFs and handwritten images reach the Render backend OCR pipeline, where
+              disk-backed uploads pass deep PDF/Office/polyglot inspection, MalwareBazaar SHA-256 threat-intel lookups
+              (hash-only), and optional ClamAV streaming before being unlinked immediately after extraction.
             </p>
           </div>
           <div class="feature-card">
             <span class="card-kicker">Security &amp; Identity</span>
-            <h3 class="card-title">Authentication and database isolation</h3>
+            <h3 class="card-title">Authentication, database isolation, and payments</h3>
             <p class="card-body">
-              User authentication is managed through Clerk via a first-party Vercel proxy. Exam records, usage quotas,
-              proctoring records, and optional wallet ledgers live in Supabase Postgres protected by Row Level Security
-              (RLS). API traffic is guarded by Upstash Redis distributed rate limiting.
+              Frontend apps run on Vercel behind Cloudflare DNS (sommastudy.com.ng and docs.sommastudy.com.ng), with
+              native Clerk authentication on clerk.sommastudy.com.ng. Exam records, quotas, proctoring logs, and wallet
+              ledgers live in Supabase Postgres with Row Level Security (RLS), backed by Upstash Redis for distributed
+              rate limiting and idempotent maintenance failover. Optional wallet deposits use Paystack (NGN Bank
+              Transfer primary, Card secondary) and Polar.sh (USD Merchant of Record).
             </p>
           </div>
         </div>
@@ -1459,7 +1462,7 @@
           <li><strong>Study materials and generated exams:</strong> Files you upload (PDF, DOCX, TXT, MD, or note images), extracted study text, generated exam questions, your submitted answers, scores, and mastery analytics.</li>
           <li><strong>Anti-abuse technical signals:</strong> A normalized version of your email address (collapsing Gmail dot variants and plus-aliases) to enforce fair free starter exam limits, plus a server-hashed (HMAC-SHA256) browser device token so raw device identifiers are never stored in plaintext.</li>
           <li><strong>Optional proctoring data (strictly opt-in):</strong> When you explicitly enable proctoring before an exam, your browser captures a short face descriptor (a 128-number mathematical vector) seconds before the timer starts, monitors gaze and environmental noise locally, and logs proctoring events (such as tab switches or camera disconnects) for your credibility report.</li>
-          <li><strong>Optional wallet and billing records:</strong> When Wallet features are enabled, we store your wallet balance, transaction references, payment status, and tier pack ledger. Somma never sees or stores raw debit card numbers, CVVs, or bank passwords; those stay strictly with Paystack or Stripe.</li>
+          <li><strong>Optional wallet and billing records:</strong> When Wallet features are enabled, we store your wallet balance, transaction references, payment status, and tier pack ledger. Somma never sees or stores raw debit card numbers, CVVs, or bank passwords; those stay strictly with Paystack or Polar.sh.</li>
         </ul>
 
         <div class="callout">
@@ -1495,7 +1498,7 @@
             <tbody>
               <tr>
                 <td><strong>Clerk</strong></td>
-                <td>User authentication and session verification</td>
+                <td>Native user authentication and session verification (clerk.sommastudy.com.ng)</td>
                 <td>Account email, name, OAuth tokens, session JWTs</td>
               </tr>
               <tr>
@@ -1504,19 +1507,29 @@
                 <td>Exam metadata, questions, results, quotas, compressed text replicas</td>
               </tr>
               <tr>
+                <td><strong>Cloudflare</strong></td>
+                <td>Authoritative DNS routing and domain security</td>
+                <td>DNS resolution for sommastudy.com.ng and docs.sommastudy.com.ng</td>
+              </tr>
+              <tr>
                 <td><strong>Vercel</strong></td>
-                <td>Frontend hosting, Edge proxy, privacy-focused page analytics</td>
-                <td>Static assets, proxied auth traffic, aggregated page views</td>
+                <td>Frontend hosting and privacy-focused page analytics</td>
+                <td>Static web assets and aggregated page views</td>
               </tr>
               <tr>
                 <td><strong>Render</strong></td>
-                <td>Backend API compute</td>
-                <td>Authenticated API requests, temporary disk OCR files (immediately deleted)</td>
+                <td>Backend API compute and sanitized diagnostic logging</td>
+                <td>Authenticated API requests, temporary disk OCR files (immediately deleted), redacted auth logs</td>
               </tr>
               <tr>
                 <td><strong>Upstash Redis</strong></td>
-                <td>Distributed rate limiting and short-lived caching</td>
-                <td>Hashed rate-limit counters and temporary cache entries</td>
+                <td>Distributed rate limiting, AV hash cache, and idempotent maintenance failover</td>
+                <td>Hashed rate-limit counters, SHA-256 scan verdicts, temporary failover outbox entries</td>
+              </tr>
+              <tr>
+                <td><strong>MalwareBazaar (abuse.ch) / ClamAV</strong></td>
+                <td>Upload malware protection</td>
+                <td>SHA-256 file hashes only for MalwareBazaar (never raw file contents); optional ClamAV stream scanning</td>
               </tr>
               <tr>
                 <td><strong>OpenRouter / Google Gemini</strong></td>
@@ -1524,9 +1537,9 @@
                 <td>Study text excerpts and question prompts (never account passwords)</td>
               </tr>
               <tr>
-                <td><strong>Paystack &amp; Stripe</strong></td>
-                <td>Optional Wallet deposits (when enabled)</td>
-                <td>Payment checkout references, amount, currency, webhook status</td>
+                <td><strong>Paystack &amp; Polar.sh</strong></td>
+                <td>Optional Wallet deposits (NGN Bank Transfer/Card via Paystack; USD via Polar.sh Merchant of Record)</td>
+                <td>Payment checkout references, amount, currency, verified webhook status</td>
               </tr>
             </tbody>
           </table>
@@ -1627,8 +1640,8 @@
 
         <p class="doc-p">
           Somma's core Community Exam Marketplace is free. When optional paid features (Somma Wallet deposits via
-          Paystack or Stripe and prepaid battery packs) are active on your account, the following transparent refund
-          rules apply.
+          Paystack for NGN Bank Transfer/USSD/Cards or Polar.sh for international USD, plus prepaid battery packs) are
+          active on your account, the following transparent refund rules apply.
         </p>
 
         <h3 class="doc-h3">3.1 How Somma Wallet and prepaid battery packs work</h3>
@@ -1655,7 +1668,7 @@
               <tr>
                 <td><strong>Duplicate charge or debited without wallet credit</strong></td>
                 <td><span class="status-tag">100% Eligible</span></td>
-                <td>Verified against Paystack/Stripe webhook logs and credited or refunded in full within 5 to 10 business days.</td>
+                <td>Verified against Paystack or Polar.sh webhook logs and credited or refunded in full within 5 to 10 business days.</td>
               </tr>
               <tr>
                 <td><strong>Unused Somma Wallet deposit (unspent balance)</strong></td>
@@ -1882,6 +1895,11 @@
             </thead>
             <tbody>
               <tr>
+                <td><strong>v1.1</strong></td>
+                <td>January 2, 2027</td>
+                <td>Updated production stack documentation for custom domains (sommastudy.com.ng and docs.sommastudy.com.ng via Cloudflare DNS), native Clerk authentication, Upstash Redis maintenance failover, MalwareBazaar/ClamAV upload protection, and Paystack (Bank Transfer primary) plus Polar.sh (USD Merchant of Record) replacing Stripe.</td>
+              </tr>
+              <tr>
                 <td><strong>v1.0</strong></td>
                 <td>December 26, 2026</td>
                 <td>Initial standalone publication of Somma Documentation and Legal Reference covering Privacy Policy, Terms of Service, Refund Policy &amp; Disclaimer, Cookie &amp; Local Storage Policy, and Software EULA, locked directly to Somma Study Partner.</td>
@@ -1921,7 +1939,7 @@
         </div>
         <div class="toc-info-row">
           <span class="toc-info-label">Last Updated</span>
-          <span class="toc-info-val">December 26, 2026</span>
+          <span class="toc-info-val">January 2, 2027</span>
         </div>
         <div class="toc-info-row">
           <span class="toc-info-label">Next Scheduled Review</span>
